@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Aprende a Programar Jugando! - Curso Scratch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🎮";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background: #ffeb3b;
+            color: #333;
+            padding: 18px 40px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .module-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .module-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .lessons-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .lessons-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            font-size: 0.95em;
+        }
+
+        .lessons-list li::before {
+            content: "✨";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .stats {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            color: #f5576c;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .features {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            margin-top: 40px;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🚀 ¡Conviértete en un Súper Programador! 🎮</h1>
+        <p>Aprende a crear tus propios juegos, animaciones y proyectos increíbles con Scratch</p>
+        <button class="cta-button" onclick="alert('¡Contáctanos para inscribirte! 📧')">¡Quiero Inscribirme!</button>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">40</div>
+                <div class="stat-label">Lecciones Divertidas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Módulos Emocionantes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Proyectos Geniales</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color: white; font-size: 2.5em; margin-bottom: 30px;">🎯 Aventuras de Programación</h2>
+
+        <div class="modules-grid">
+            <!-- Módulo 1: Introducción -->
+            <div class="module-card">
+                <span class="module-icon">🌟</span>
+                <h3 class="module-title">Primeros Pasos Mágicos</h3>
+                <ul class="lessons-list">
+                    <li>El Camino del Robot</li>
+                    <li>La Máquina de Repetir</li>
+                    <li>El Escenario Perfecto</li>
+                    <li>Botones que Hacen Magia</li>
+                    <li>Mi Página Web Súper Cool</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 2: Espacio -->
+            <div class="module-card">
+                <span class="module-icon">🚀</span>
+                <h3 class="module-title">Viaje Espacial</h3>
+                <ul class="lessons-list">
+                    <li>El Mapa del Tesoro Digital</li>
+                    <li>Apuntando a las Estrellas</li>
+                    <li>La Danza de los Giros</li>
+                    <li>Mensajes Secretos</li>
+                    <li>Animación Galáctica</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 3: Juego -->
+            <div class="module-card">
+                <span class="module-icon">🎮</span>
+                <h3 class="module-title">Fábrica de Videojuegos</h3>
+                <ul class="lessons-list">
+                    <li>Decisiones Inteligentes</li>
+                    <li>Moviéndose por el Mundo</li>
+                    <li>Mi Caja de Herramientas</li>
+                    <li>Diseñando Mi Súper Juego</li>
+                    <li>Probando Como un Pro</li>
+                    <li>¡A Mostrar Mi Creación!</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 4: Lógica -->
+            <div class="module-card">
+                <span class="module-icon">🧩</span>
+                <h3 class="module-title">Cerebro de Programador</h3>
+                <ul class="lessons-list">
+                    <li>Puertas Mágicas (Y, O, NO)</li>
+                    <li>El Ciclo que Piensa</li>
+                    <li>La Máquina de Sorpresas</li>
+                    <li>Zonas Especiales</li>
+                    <li>Proyecto con Amigos</li>
+                    <li>¡Presentamos Juntos!</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 5: Variables -->
+            <div class="module-card">
+                <span class="module-icon">🔢</span>
+                <h3 class="module-title">Guardianes de Datos</h3>
+                <ul class="lessons-list">
+                    <li>Contadores Mágicos</li>
+                    <li>Números y Palabras</li>
+                    <li>Puntos y Vidas</li>
+                    <li>Personalizando Todo</li>
+                    <li>Robot Parlanchín</li>
+                    <li>Gran Presentación Final</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 6: Clones -->
+            <div class="module-card">
+                <span class="module-icon">👾</span>
+                <h3 class="module-title">Ejército de Clones</h3>
+                <ul class="lessons-list">
+                    <li>Familias de Objetos</li>
+                    <li>Secretos Personales y Compartidos</li>
+                    <li>Botones y Pantallas Pro</li>
+                    <li>Construyendo Juego Espejos</li>
+                    <li>¡Terminando Espejos!</li>
+                </ul>
+            </div>
+
+            <!-- Módulo 7: Proyecto Final -->
+            <div class="module-card">
+                <span class="module-icon">🏆</span>
+                <h3 class="module-title">La Gran Final</h3>
+                <ul class="lessons-list">
+                    <li>Planificando Mi Obra Maestra</li>
+                    <li>Creando Mi Proyecto Épico</li>
+                    <li>🎓 Graduación de Súper Programador</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="features">
+        <h2>🌈 ¿Por Qué Este Curso Es Increíble?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🎨</div>
+                <div class="feature-title">Aprende Creando</div>
+                <p>Cada lección es una aventura donde crearás algo nuevo</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Desde Cero a Héroe</div>
+                <p>No necesitas saber nada, ¡te enseñamos todo paso a paso!</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🏅</div>
+                <div class="feature-title">Certificado Final</div>
+                <p>Gradúate como Programador Visual </p>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; padding: 60px 20px; background: white;">
+        <h2 style="font-size: 2.5em; color: #667eea; margin-bottom: 20px;">¿Listo para la Aventura? 🚀</h2>
+        <p style="font-size: 1.3em; color: #666; margin-bottom: 30px;">¡No esperes más! Únete a otros niños que ya están creando juegos increíbles</p>
+        <a href="https://w.app/03bcuz" class="cta-button">¡Inscríbeme Ahora!</a>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.2em;">💻 Curso de Programación Visual con Scratch</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Donde los niños se convierten en creadores del futuro 🌟</p>
+    </footer>
+</body>
+</html>
